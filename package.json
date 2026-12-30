@@ -18,7 +18,7 @@
 		"repository": "coworkinc/plugin-storage-s3"
 	},
 	"dependencies": {
-		"@mailflare/plugin-sdk": "*"
+		"@genius/workspace-plugin-sdk": "*"
 	},
 	"license": "MIT"
 }

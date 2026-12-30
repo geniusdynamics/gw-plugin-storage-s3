@@ -1,4 +1,4 @@
-import { awsRequest, AwsError, presignS3Url, xmlBlocks, xmlTag, type AwsConfig } from "@mailflare/plugin-sdk/aws";
+import { awsRequest, AwsError, presignS3Url, xmlBlocks, xmlTag, type AwsConfig } from "@genius/workspace-plugin-sdk/aws";
 import type { B2Config, B2HttpMetadata } from "./types";
 
 /**

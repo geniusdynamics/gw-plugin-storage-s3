@@ -2,7 +2,7 @@
 
 **Version 0.1.0**
 
-A [Mailflare](https://github.com/coworkinc/mailflare) plugin that stores mail, attachments, Drive files, avatars and backups in AWS S3, Backblaze B2 or another S3-compatible service, instead of Cloudflare R2 or local files.
+A [Gen Workspace](https://github.com/geniusdynamics/gen-workspace) plugin that stores mail, attachments, Drive files, avatars and backups in AWS S3, Backblaze B2 or another S3-compatible service, instead of Cloudflare R2 or local files.
 
 <table>
   <tr>
@@ -29,13 +29,17 @@ A `custom` service must accept the bucket name in the path (`endpoint/bucket/fil
 
 ## Install
 
-Mailflare includes this plugin in every build, so there is nothing to install. To name the version yourself, add it to `mailflare.config.json`:
+Gen Workspace includes this plugin in every build. If you pin `storage-s3` in `mailflare.config.json` on a build that uses the verified Workspace source lock, use the version in that build's lock. Example for a build that locks 0.1.0:
 
 ```json
 { "plugins": { "storage-s3": "0.1.0" } }
 ```
 
-Then set it up:
+The [Gen Workspace Extensions catalog](https://github.com/geniusdynamics/gen-workspace-extensions) lists the reviewed source commit. Older tag-based builds still use their configured release sources; these snapshots have no release tags.
+
+This source uses the private, host-provided `@genius/workspace-plugin-sdk`. Build it with a Gen Workspace checkout that supports that name. Older hosts that only resolve `@mailflare/plugin-sdk` need a compatible earlier snapshot. The SDK is bundled with the host.
+
+To use the plugin as your storage provider:
 
 1. Create a private bucket at your service.
 2. Create an access key limited to that bucket, with read, write, delete and list access.
@@ -124,11 +128,11 @@ Redeploy after changing storage settings, so the app allows the new address.
 
 ## Development
 
-Clone this repository into `extensions/plugin-storage-s3` of a Mailflare checkout. A Git checkout there is used as is. Run `npm test` from the Mailflare folder.
+Develop in this repository. For integration tests, use an isolated Gen Workspace checkout with a reviewed source lock matching the candidate commit and tree; a clone at `extensions/plugin-storage-s3` cannot override a locked starter.
 
 | File | What it does |
 | --- | --- |
-| `src/platform.ts` | Connects the plugin to Mailflare |
+| `src/platform.ts` | Connects the plugin to Gen Workspace |
 | `src/config.ts` | Reads the settings |
 | `src/bucket.ts` | Talks to the storage service |
 

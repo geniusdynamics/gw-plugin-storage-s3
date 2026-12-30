@@ -1,4 +1,4 @@
-import { defineStorageConnector } from "@mailflare/plugin-sdk/platform";
+import { defineStorageConnector } from "@genius/workspace-plugin-sdk/platform";
 import { openB2Bucket, presignPutUrl } from "./bucket";
 import { describeProblem, getObjectStorageConfig } from "./config";
 
